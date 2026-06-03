@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Universe Simulator | About</title>
+</head>
+<body>
+    <nav id="navbar"></nav>
+    <div style="max-width: 800px; margin: 4rem auto; line-height: 1.8; padding: 0 2rem;">
+        <h1 style="color: var(--neon-blue); margin-bottom: 2rem;">Cosmic Sandbox v1.0</h1>
+        <p>This simulator uses <strong>Newtonian Mechanics</strong> to calculate interactions between celestial bodies.</p>
+        <h2 style="margin-top: 2rem;">The Physics Engine</h2>
+        <ul>
+            <li><strong>N-Body Simulation:</strong> Every object pulls on every other object.</li>
+            <li><strong>Elastic Collisions:</strong> Objects merge when they touch, conserving momentum.</li>
+            <li><strong>Black Holes:</strong> Objects with extreme mass that warp the local orbits of planets.</li>
+        </ul>
+    </div>
+    <script src="js/auth.js"></script>
+    <script>document.getElementById('navbar').innerHTML = renderNavbar();</script>
+</body>
+</html>

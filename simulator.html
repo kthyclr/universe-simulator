@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universe Simulator | Engine</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav id="navbar"></nav>
+    
+    <div id="canvas-container">
+        <canvas id="universeCanvas"></canvas>
+
+        <div class="controls-panel">
+            <h2 style="font-size: 1rem; border-bottom: 1px solid var(--glass); padding-bottom: 0.5rem; margin-bottom: 1rem;">COMMAND CENTER</h2>
+            
+            <div class="control-group">
+                <label>Spawn Type</label>
+                <div class="spawn-buttons">
+                    <button class="spawn-btn active" data-type="planet">Planet</button>
+                    <button class="spawn-btn" data-type="star">Star</button>
+                    <button class="spawn-btn" data-type="blackhole">Black Hole</button>
+                    <button class="spawn-btn" data-type="dust">Asteroid</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Gravity Constant (G): <span id="g-val">1.0</span></label>
+                <input type="range" id="gravityRange" min="0" max="5" step="0.1" value="1">
+            </div>
+
+            <div class="control-group" style="display: flex; gap: 0.5rem;">
+                <button id="pauseBtn" class="btn" style="flex: 1; background: #333;">Pause</button>
+                <button id="resetBtn" class="btn" style="flex: 1; background: #a22;">Reset</button>
+            </div>
+
+            <div class="control-group">
+                <button id="saveUniverse" class="btn btn-primary" style="width: 100%;">Save Universe State</button>
+            </div>
+            
+            <p id="saveMsg" style="font-size: 0.7rem; text-align: center; color: var(--neon-blue); display: none;">Universe State Saved!</p>
+        </div>
+
+        <div class="stats-overlay">
+            Objects: <span id="obj-count">0</span> | Simulation Speed: <span id="sim-speed">60fps</span>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/body.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/universe.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+        document.getElementById('navbar').innerHTML = renderNavbar();
+    </script>
+</body>
+</html>

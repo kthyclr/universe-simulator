@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universe Simulator | Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav id="navbar"></nav>
+
+    <section style="height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem;">
+        <h1 style="font-size: 4rem; margin-bottom: 1rem; letter-spacing: -2px;">MASTER THE <span style="color: var(--neon-blue);">COSMOS</span></h1>
+        <p style="max-width: 600px; color: #aaa; margin-bottom: 2rem; line-height: 1.6;">
+            Experience a real-time N-body gravity simulation. Create stars, collide planets, and observe the beautiful chaos of orbital mechanics in your own interactive sandbox.
+        </p>
+        <div style="display: flex; gap: 1rem;">
+            <a href="simulator.html" class="btn btn-primary">Launch Simulator</a>
+            <a href="about.html" class="btn" style="background: var(--glass);">How it Works</a>
+        </div>
+    </section>
+
+    <script src="js/auth.js"></script>
+    <script>
+        document.getElementById('navbar').innerHTML = renderNavbar();
+    </script>
+</body>
+</html>

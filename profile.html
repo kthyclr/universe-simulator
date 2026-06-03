@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Universe Simulator | Profile</title>
+</head>
+<body>
+    <nav id="navbar"></nav>
+    <div style="max-width: 800px; margin: 4rem auto; padding: 2rem; background: var(--glass); border-radius: 20px;">
+        <h1 id="welcome-msg">Commander Profile</h1>
+        <p id="user-joined" style="color: #888;"></p>
+        
+        <div style="margin-top: 3rem; border-top: 1px solid var(--glass); padding-top: 2rem;">
+            <h3>Saved Universe States</h3>
+            <div id="saved-states" style="margin-top: 1rem;">
+                <p>No saved states found.</p>
+            </div>
+            <button onclick="logout()" class="btn" style="margin-top: 2rem; background: #a22;">Decommission Account</button>
+        </div>
+    </div>
+    <script src="js/auth.js"></script>
+    <script>
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (!user) window.location.href = 'index.html';
+        
+        document.getElementById('navbar').innerHTML = renderNavbar();
+        document.getElementById('welcome-msg').innerText = "Commander " + user.name;
+        document.getElementById('user-joined').innerText = "Active since " + user.joined;
+
+        const saved = localStorage.getItem('savedUniverse');
+        if (saved) {
+            document.getElementById('saved-states').innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 10px;">
+                    <span>System Delta-1 (${JSON.parse(saved).length} Objects)</span>
+                    <a href="simulator.html" class="btn btn-primary" style="font-size: 0.7rem;">Load into Engine</a>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
